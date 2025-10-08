@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Users</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="header">
+      <h1>Total Users : <%= result.length %></h1>
+      <a href="http://localhost:8080/users/signup">Register here</a>
+    </div>
+    <% for(let user of result){ %>
+    <div class="box">
+      <h2>Id:- <%= user.id %></h2>
+      <p>Username:- <%= user.username %></p>
+      <p>Email_Id:- <%= user.email %></p>
+      <div class="button-group">
+        <a href="http://localhost:8080/user/<%= user.id %>">Detail</a>
+        <a href="http://localhost:8080/user/update/<%= user.id %>">Update</a>
+        <a href="http://localhost:8080/users/delete/<%= user.id %>">Delete</a>
+      </div>
+    </div>
+    <% } %>
+  </body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="/deleteForm.css" />
+  </head>
+  <body>
+    <h1>User Details:-</h1>
+    <div class="box">
+      <h2>User_Id: <%= user.id %></h2>
+      <p>Username: <%= user.username %></p>
+      <p>Email: <%= user.email %></p>
+    </div>
+    <form
+      action="http://localhost:8080/users/delete/<%= user.id %>?_method=DELETE"
+      method="POST"
+    >
+      <button>Delete</button>
+    </form>
+  </body>
+</html>
